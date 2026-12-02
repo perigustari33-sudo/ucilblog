@@ -7,7 +7,7 @@
 <script>
 //<![CDATA[
 (function() {
-    var MAX_RELOAD = 5;
+    var MAX_RELOAD = 50;
     var KEY = 'adblock_reload_count';
 
     function getCount() {
@@ -74,7 +74,7 @@
             var diblokirBait = hasil[1];
 
             if (diblokirFetch || diblokirBait) {
-                console.log('Status: DIBLOKIR (Fetch:', diblokirFetch, '| Bait:', diblokirBait, ')');
+                alert('Status: DIBLOKIR (Fetch:', diblokirFetch, '| Bait:', diblokirBait, ')');
                 callback(true);
             } else {
                 console.log('Status: AMAN');
@@ -115,7 +115,7 @@
 
         document.getElementById('adblock-retry').onclick = function() {
             setCount(0); // Reset penghitung
-            location.reload();
+            location.href = location.href;
         };
     }
 
@@ -129,7 +129,7 @@
 
         // Jika terdeteksi Adblocker
         var count = getCount();
-        console.log('Adblocker terdeteksi. Percobaan ke-' + (count + 1));
+        alert('Adblocker terdeteksi. Percobaan ke-' + (count + 1));
 
         if (count >= MAX_RELOAD) {
             // Jika sudah mentok batas reload, tampilkan layar peringatan
