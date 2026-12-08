@@ -63,6 +63,45 @@
   }
 </style>
   <script>(function(s){s.dataset.zone='12226179',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <script>
+  function detectAdblock(callback) {
+    const script = document.createElement('script');
+    
+    script.src = 'https://n6wxm.com/vignette.min.js?probe=' + Date.now();
+    script.async = true;
+
+    let selesai = false;
+
+    script.onload = () => {
+        selesai = true;
+        callback(false);
+        script.remove();
+    };
+
+    script.onerror = () => {
+        selesai = true;
+        callback(true); 
+        script.remove();
+    }; 
+    
+    setTimeout(() => {
+        if (!selesai) {
+            callback(true);
+            script.remove();
+        }
+    }, 6000);
+
+    document.head.appendChild(script);
+}
+
+detectAdblock((diblokir) => {
+    if (diblokir) {
+    location.href = "https://yadisupri.cloud-ip.cc/nalki/aab.html?url=" + location.href;
+    } else {
+        console.log('Terima kasih, tidak ada Adblocker.');
+    }
+});
+ </script>
 </head>
 <body>
 
