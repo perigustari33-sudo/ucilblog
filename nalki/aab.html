@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adblocker Terdeteksi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 30px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        h1 {
+            color: #333;
+            margin: 0;
+        }
+        h2 {
+            color: #555;
+            font-size: 1.2rem;
+            font-weight: normal;
+            margin: 0;
+            word-break: break-all; /* Agar URL panjang tidak merusak layout */
+        }
+        a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 1px solid #0066cc;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        a:hover {
+            background-color: #0066cc;
+            color: white;
+            text-decoration: none;
+        }
+        .ad-icon {
+            width: 110px;
+            height: 110px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15)); /* Bayangan halus */
+        }
+    </style>
+</head>
+<body>
+    <div class="result" id="result">
+        <!-- Hasil akan ditampilkan di sini -->
+    </div>
+
+    <script>
+        
+        function getUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                url: params.get('url')
+            };
+        }
+
+        
+        function createContent(url) {
+            if (!url) return '<h1>Error</h1><h2>Tidak ada URL yang valid ditemukan.</h2>';
+
+            
+            try {
+                new URL(url);
+            } catch (e) {
+                return `<h1>Error</h1><h2>URL tidak valid: ${url}</h2>`;
+            }
+
+            
+            const adIcon = `<svg class="ad-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- Lingkaran merah -->
+                <circle cx="50" cy="50" r="42" fill="#ff4d4d"/>
+                <!-- Lingkaran dalam putih (opsional, agar teks lebih kontras) -->
+                <circle cx="50" cy="50" r="36" fill="#ffffff"/>
+                <!-- Teks AD -->
+                <text x="50" y="50" text-anchor="middle" dominant-baseline="central"
+                      font-family="Arial, Helvetica, sans-serif" font-weight="900"
+                      font-size="28" fill="#ff4d4d" letter-spacing="1">ADS</text>
+                <!-- Garis palang diagonal (slash) -->
+                <line x1="18" y1="82" x2="82" y2="18"
+                      stroke="#ff4d4d" stroke-width="8" stroke-linecap="round"/>
+            </svg>`;
+
+        
+                <h1>Adblocker Terdeteksi</h1>
+                ${adIcon}
+                <h2>Sudah disable adblocker untuk URL ${url}?</h2>
+                <a href="${url}">Kembali ke ${url}</a>
+            `;
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = getUrlParams();
+            const resultDiv = document.getElementById('result');
+
+            if (params.url) {
+                resultDiv.innerHTML = createContent(params.url);
+            } else {
+                resultDiv.innerHTML = '<h1>Adblocker Terdeteksi</h1><h2>Tidak ada parameter URL yang ditemukan.</h2>';
+            }
+        });
+    </script>
+</body>
+</html>
