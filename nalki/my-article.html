@@ -2,51 +2,43 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Klik ke Google</title>
-  <style>
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f2f2f2;
-    }
-
-    .tombol {
-      padding: 14px 28px;
-      font-size: 16px;
-      font-weight: bold;
-      color: #fff;
-      background: #4285F4;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
-      transition: background 0.2s, transform 0.1s;
-    }
-
-    .tombol:hover {
-      background: #3367d6;
-    }
-
-    .tombol:active {
-      transform: scale(0.97);
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Jam Digital</title>
+  <meta http-equiv="refresh" content="5; url=http://t.co/9MEvBNhA32">
 </head>
-<body>
+<body style="display:flex; justify-content:center; align-items:center; min-height:100vh; margin:0; padding:16px; box-sizing:border-box; background:#1a1a2e; font-family:'Courier New', monospace; overflow-x:hidden;">
 
-  <button class="tombol" onclick="bukaGoogle()">Buka Google</button>
+  <div style="text-align:center; width:100%; max-width:100%;">
+    <div id="jam"
+         style="font-size:clamp(2.5rem, 14vw, 9rem); color:#00ffcc; text-shadow:0 0 20px #00ffcc; letter-spacing:clamp(1px, 0.5vw, 5px); line-height:1; white-space:nowrap;">
+      00:00:00
+    </div>
+    <div id="tanggal"
+         style="font-size:clamp(1rem, 5vw, 4rem); color:#ff88ff; margin-top:clamp(4px, 1vh, 10px); line-height:1.2;">
+    </div>
+    <div id="header"
+         style="font-size:clamp(1.8rem, 9vw, 7rem); color:#fff8f8; margin-top:clamp(4px, 1vh, 10px); line-height:1;">
+      SIEKO™
+    </div>
+  </div>
 
   <script>
-    function bukaGoogle() {
-      // Navigasi di tab yang sama (tidak membuka tab baru)
-      window.location.href = "https://t.co/9MEvBNhA32";
-    }
-  </script>
+    function updateJam() {
+      const sekarang = new Date();
 
+      const jam    = String(sekarang.getHours()).padStart(2, '0');
+      const menit  = String(sekarang.getMinutes()).padStart(2, '0');
+      const detik  = String(sekarang.getSeconds()).padStart(2, '0');
+
+      document.getElementById('jam').textContent = `${jam}:${menit}:${detik}`;
+
+      const opsi = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('tanggal').textContent =
+        sekarang.toLocaleDateString('id-ID', opsi);
+    }
+
+    updateJam();
+    setInterval(updateJam, 1000);
+  </script>
 </body>
 </html>
