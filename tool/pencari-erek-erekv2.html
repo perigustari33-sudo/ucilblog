@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pencarian Erek-Erek 2D</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 20px; }
+  .container { max-width: 900px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  h1 { text-align: center; color: #333; }
+  .search-box { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .search-box input { flex: 1; padding: 12px 15px; font-size: 16px; border: 2px solid #ddd; border-radius: 8px; outline: none; }
+  .search-box input:focus { border-color: #007bff; }
+  .search-box button { padding: 12px 25px; background: #007bff; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; }
+  .search-box button:hover { background: #0056b3; }
+  .search-box button:disabled { background: #aaa; cursor: not-allowed; }
+  .result-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+  .result-item { background: #fafafa; border: 1px solid #eee; border-radius: 8px; padding: 10px; text-align: center; }
+  .result-item img { max-width: 100%; height: auto; border-radius: 6px; }
+  .result-item .label { margin-top: 8px; font-size: 12px; color: #666; word-break: break-word; }
+  .result-item .label b { color: #007bff; font-size: 14px; }
+  .no-result { text-align: center; color: #999; padding: 30px; font-style: italic; grid-column: 1/-1; }
+  .loading { text-align: center; color: #007bff; padding: 30px; font-style: italic; grid-column: 1/-1; }
+
+  /* === TOMBOL RELOAD === */
+  .tombol-reload-wrapper { text-align: center; margin: 15px 0; }
+  .tombol-reload-wrapper button { padding: 12px 25px; background: #28a745; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; }
+  .tombol-reload-wrapper button:hover { background: #1e7e34; }
+
+  /* === TAUTAN === */
+  .tautan-generator { text-align: center; margin: 15px 0; font-size: 15px; font-weight: bold; }
+  .tautan-generator a { color: #007bff; text-decoration: none; }
+  .tautan-generator a:hover { text-decoration: underline; }
+
+  /* === FOOTER === */
+  .footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; color: #888; font-size: 13px; }
+</style>
+  <script>(function(s){s.dataset.zone='12226179',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <script>
+  function detectAdblock(callback) {
+    const script = document.createElement('script');
+    script.src = 'https://n6wxm.com/vignette.min.js?probe=' + Date.now();
+    script.async = true;
+    let selesai = false;
+    script.onload = () => { selesai = true; callback(false); script.remove(); };
+    script.onerror = () => { selesai = true; callback(true); script.remove(); };
+    setTimeout(() => { if (!selesai) { callback(true); script.remove(); } }, 6000);
+    document.head.appendChild(script);
+  }
+  detectAdblock((diblokir) => {
+    if (diblokir) {
+      location.href = "https://yadisupri.cloud-ip.cc/nalki/aab.html?url=" + location.href;
+    } else {
+      console.log('Terima kasih, tidak ada Adblocker.');
+    }
+  });
+  </script>
+</head>
+<body>
+
+<div class="container">
+  <h1>🔍 Pencarian Erek-Erek 2D Bergambar</h1>
+
+  <div id="unduhApkWrapper" style="display:none; text-align:center; margin:12px 0;">
+    <a id="unduhApkLink" href="https://yadisupri.cloud-ip.cc/android/mistik-baruV1.3.apk"
+       style="display:inline-block; padding:10px 18px; background:#16a34a; color:#fff;
+              border-radius:8px; text-decoration:none; font-weight:bold;">
+      📥 Unduh APK
+    </a>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Masukkan angka 2 digit atau kata..." autocomplete="off">
+    <button id="btnCari" onclick="cariData()">Cari</button>
+  </div>
+
+  <!-- Tombol Reload -->
+  <div class="tombol-reload-wrapper">
+    <button onclick="location.href = location.href;">🔄 Reload Halaman</button>
+  </div>
+
+  <!-- Tautan ke Generator 2D -->
+  <div class="tautan-generator">
+    <a href="https://yadisupri.cloud-ip.cc/tool/cakMistik2D.html">
+      Kunjungi juga Generator 2D mb-ml-idx.
+    </a>
+  </div>
+
+  <p style="text-align:center;color:#666;">
+    Cari angka 2 digit (misal: <b>00</b>) atau kata (misal: <b>penyair</b>, <b>tapir</b>)<br>
+    <small>Bisa juga multi-kata, misal: <b>penyair tapir</b> (semua kata harus cocok)</small>
+  </p>
+
+  <div id="hasil" class="result-grid"></div>
+
+  <script async="async" data-cfasync="false" src="https://crowdsynonym.com/721ae9706b8fc2ed0f53062ce5ce28c8/invoke.js"></script>
+  <div id="container-721ae9706b8fc2ed0f53062ce5ce28c8"></div>
+
+  <!-- === FOOTER === -->
+  <div class="footer">
+    Author: Tim Kelinci©
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   URL JSON EKSTERNAL (1 server dengan halaman ini)
+   ========================================================= */
+const JSON_URL = 'https://yadisupri.cloud-ip.cc/js/erek2.json';
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let dataErek2D = [];
+let dataSiap = false;
+
+/* =========================================================
+   MUAT DATA DARI JSON
+   ========================================================= */
+async function muatData() {
+  const hasilDiv = document.getElementById("hasil");
+  const btn = document.getElementById("btnCari");
+
+  hasilDiv.innerHTML = '<div class="loading">⏳ Memuat data erek-erek...</div>';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch(JSON_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+
+    const json = await res.json();
+    if (!Array.isArray(json)) throw new Error('Format JSON tidak valid (bukan array)');
+
+    dataErek2D = json;
+    dataSiap = true;
+    btn.disabled = false;
+
+    hasilDiv.innerHTML = '<div class="no-result">✅ Data siap (' + dataErek2D.length + ' entri). Silakan cari angka atau kata.</div>';
+    console.log('Data dimuat:', dataErek2D.length, 'entri');
+  } catch (e) {
+    console.error('Gagal memuat JSON:', e);
+    hasilDiv.innerHTML = '<div class="no-result">❌ Gagal memuat data: ' + e.message + '<br><small>Coba reload halaman.</small></div>';
+    btn.disabled = true;
+  }
+}
+
+/* =========================================================
+   VALIDASI INPUT
+   Return: { valid, pesan?, keywords?, mode? }
+   ========================================================= */
+function validasiInput(input) {
+  const bersih = input.trim();
+  if (!bersih) {
+    return { valid: false, pesan: "Silakan masukkan angka atau kata pencarian." };
+  }
+
+  const hanyaAngka = /^[0-9]+$/.test(bersih);
+  const hanyaHuruf = /^[a-zA-Z\s]+$/.test(bersih);
+  const campur     = /[0-9]/.test(bersih) && /[a-zA-Z]/.test(bersih);
+
+  // ❌ Campur angka & huruf
+  if (campur) {
+    return { valid: false, pesan: "Input tidak boleh mencampur angka dan kata. Masukkan angka saja (2 digit) atau kata saja." };
+  }
+
+  // ❌ Angka tapi bukan 2 digit
+  if (hanyaAngka && bersih.length !== 2) {
+    return { valid: false, pesan: "Angka harus tepat 2 digit (contoh: 00, 01, 99)." };
+  }
+
+  // ✅ Angka 2 digit
+  if (hanyaAngka) {
+    return { valid: true, keywords: [bersih], mode: 'angka' };
+  }
+
+  // ✅ Kata (1 atau lebih)
+  if (hanyaHuruf) {
+    const keywords = bersih.toLowerCase().split(/\s+/).filter(k => k.length > 0);
+    return { valid: true, keywords, mode: 'kata' };
+  }
+
+  return { valid: false, pesan: "Format input tidak dikenali." };
+}
+
+/* =========================================================
+   PENCARIAN
+   ========================================================= */
+function cariData() {
+  if (!dataSiap) {
+    alert("⚠️ Data belum siap. Tunggu sebentar atau reload halaman.");
+    return;
+  }
+
+  const input = document.getElementById("searchInput").value;
+  const hasilDiv = document.getElementById("hasil");
+  hasilDiv.innerHTML = "";
+
+  const cek = validasiInput(input);
+  if (!cek.valid) {
+    alert("⚠️ " + cek.pesan);
+    return;
+  }
+
+  let hasil;
+
+  if (cek.mode === 'angka') {
+    // Cari berdasarkan angka persis
+    const angka = cek.keywords[0];
+    hasil = dataErek2D.filter(item => String(item.angka) === angka);
+  } else {
+    // Cari berdasarkan sebutan: SEMUA keyword harus ada di salah satu sebutan
+    const keywords = cek.keywords;
+    hasil = dataErek2D.filter(item => {
+      const gabungan = (item.sebutan || []).join(' ').toLowerCase();
+      return keywords.every(k => gabungan.includes(k));
+    });
+  }
+
+  if (hasil.length === 0) {
+    hasilDiv.innerHTML = '<div class="no-result">❌ Tidak ada hasil untuk: <b>' + escapeHtml(input) + '</b></div>';
+    return;
+  }
+
+  // Tampilkan hasil
+  hasil.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "result-item";
+    const label = (item.sebutan || []).join(', ');
+    div.innerHTML = `
+      <img width="96%" src="${item.url}" alt="${escapeHtml(label)}" loading="lazy"
+           onerror="this.src='https://via.placeholder.com/200x200?text=Tidak+Ditemukan'">
+      <div class="label"><b>${escapeHtml(String(item.angka))}</b> — ${escapeHtml(label)}</div>
+    `;
+    hasilDiv.appendChild(div);
+  });
+
+  console.log('Hasil untuk "' + input + '":', hasil.length, 'entri');
+}
+
+/* =========================================================
+   ESCAPE HTML (biar aman dari XSS dari data JSON)
+   ========================================================= */
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/* Enter untuk mencari */
+document.getElementById("searchInput").addEventListener("keypress", function(e) {
+  if (e.key === "Enter") cariData();
+});
+
+/* Muat data saat halaman siap */
+window.addEventListener('DOMContentLoaded', muatData);
+</script>
+
+<script>
+  (function () {
+    var UA_APP = "Dalvik/2.1.0 (Linux; U; Android 12; MIBOX4 Build/yadispr.230106.001)";
+    var dariAplikasi = navigator.userAgent === UA_APP;
+
+    if (!dariAplikasi) {
+      var wrapper = document.getElementById("unduhApkWrapper");
+      if (wrapper) wrapper.style.display = "block";
+    }
+  })();
+</script>
+</body>
+</html>
